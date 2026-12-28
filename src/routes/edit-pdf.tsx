@@ -255,22 +255,22 @@ function ImportedHeader() {
     { label: "Header & footer", href: "/add-header-footer-pdf" },
   ];
   const languageOptions = [
-    { label: "English", name: "", href: "/" },
-    { label: "Français", name: "French", href: "/fr" },
-    { label: "Español", name: "Spanish", href: "/es" },
-    { label: "Português", name: "Brazilian Portuguese", href: "/pt" },
-    { label: "Deutsch", name: "German", href: "/de" },
-    { label: "Italiano", name: "Italian", href: "/it" },
-    { label: "日本語", name: "Japanese", href: "/ja" },
-    { label: "العربية", name: "Arabic", href: "/ar" },
-    { label: "Bahasa Indonesia", name: "Indonesian", href: "/id" },
-    { label: "Türkçe", name: "Turkish", href: "/tr" },
-    { label: "Nederlands", name: "Dutch", href: "/nl" },
-    { label: "Tiếng Việt", name: "Vietnamese", href: "/vi" },
-    { label: "한국어", name: "Korean", href: "/ko" },
-    { label: "Polski", name: "Polish", href: "/pl" },
-    { label: "עברית", name: "Hebrew", href: "/he" },
-    { label: "Svenska", name: "Swedish", href: "/sv" },
+    { label: "English", name: "", href: "/edit-pdf", current: true },
+    { label: "Français", name: "French", href: "/fr/modifier-pdf", current: false },
+    { label: "Español", name: "Spanish", href: "/es/editar-pdf", current: false },
+    { label: "Português", name: "Brazilian Portuguese", href: "/pt/editar-pdf", current: false },
+    { label: "Deutsch", name: "German", href: "/de/pdf-bearbeiten", current: false },
+    { label: "Italiano", name: "Italian", href: "/it/modificare-pdf", current: false },
+    { label: "日本語", name: "Japanese", href: "/ja/edit-pdf", current: false },
+    { label: "العربية", name: "Arabic", href: "/ar/edit-pdf", current: false },
+    { label: "Bahasa Indonesia", name: "Indonesian", href: "/id/edit-pdf", current: false },
+    { label: "Türkçe", name: "Turkish", href: "/tr/pdf-duzenleme", current: false },
+    { label: "Nederlands", name: "Dutch", href: "/nl/pdf-bewerken", current: false },
+    { label: "Tiếng Việt", name: "Vietnamese", href: "/vi/chinh-sua-pdf", current: false },
+    { label: "한국어", name: "Korean", href: "/ko/edit-pdf", current: false },
+    { label: "Polski", name: "Polish", href: "/pl/edytuj-pdf", current: false },
+    { label: "עברית", name: "Hebrew", href: "/he/edit-pdf", current: false },
+    { label: "Svenska", name: "Swedish", href: "/sv/redigera-pdf", current: false },
   ];
 
   useEffect(() => {
@@ -1711,12 +1711,12 @@ function ImportedHeader() {
                   <li key={language.href}>
                     <a
                       href={language.href}
-                      aria-current={language.href === "/" ? "page" : undefined}
-                      className={`flex min-h-11 flex-col justify-center rounded-xl px-2.5 py-1.5 text-sm transition hover:bg-canvas ${language.href === "/" ? "bg-brand-tint font-semibold text-brand" : "text-ink"}`}
+                      aria-current={language.current ? "page" : undefined}
+                      className={`flex min-h-11 flex-col justify-center rounded-xl px-2.5 py-1.5 text-sm transition hover:bg-canvas ${language.current ? "bg-brand-tint font-semibold text-brand" : "text-ink"}`}
                     >
                       <span className="flex items-center justify-between gap-2">
                         {language.label}
-                        {language.href === "/" ? (
+                        {language.current ? (
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                             <path d="m5 12 4 4L19 6" />
                           </svg>
@@ -1776,9 +1776,9 @@ function ImportedHeader() {
           <ul className="grid grid-cols-2 gap-x-2 gap-y-0.5">
             {mobileEditSignLinks.map((tool) => (
               <li key={tool.href}>
-                <a href={tool.href} className="flex min-h-9 items-center gap-2 rounded-lg px-1.5 py-1 text-sm hover:bg-canvas">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-tint text-brand" aria-hidden="true">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <a href={tool.href} className="flex min-h-8 items-center gap-1.5 rounded-lg px-1.5 py-1 text-sm hover:bg-canvas">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center text-ink" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M7 3h7l5 5v13H5V3h9v5h5" />
                       <path d="M8 13h8M8 17h6" />
                     </svg>
@@ -1788,6 +1788,7 @@ function ImportedHeader() {
               </li>
             ))}
           </ul>
+          <a href="/pdf-tools" className="mt-1 inline-flex items-center gap-1.5 px-1.5 py-2 text-sm font-semibold text-brand hover:text-brand-deep">See all 120 PDF tools</a>
         </nav>
       </div>
     </header>
