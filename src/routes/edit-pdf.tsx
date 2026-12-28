@@ -1702,7 +1702,7 @@ function ImportedHeader() {
             </button>
             <div
               id="language-menu"
-              className={`absolute end-0 top-full z-50 mt-2 w-[min(23rem,calc(100vw-2rem))] rounded-2xl border border-line bg-white p-2 shadow-xl ${languageOpen ? "block" : "hidden"}`}
+              className={`absolute end-0 top-full z-50 mt-2 w-[min(23rem,calc(100vw-2rem))] rounded-2xl border border-line bg-white p-2 shadow-xl max-sm:fixed max-sm:left-4 max-sm:right-4 max-sm:top-16 max-sm:mt-1 max-sm:w-auto ${languageOpen ? "block" : "hidden"}`}
               aria-label="Language options"
             >
               <p className="px-2 py-1 text-xs font-semibold text-muted">Language</p>
@@ -1769,7 +1769,7 @@ function ImportedHeader() {
 
       <div
         id="mobile-tools-menu"
-        className={`${mobileMenuOpen ? "block" : "hidden"} border-t border-line bg-white lg:hidden`}
+        className={`${mobileMenuOpen ? "block" : "hidden"} absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-6rem)] overflow-y-auto border-y border-line bg-white lg:hidden`}
       >
         <nav aria-label="Mobile tools" className="mx-auto max-w-7xl px-4 py-2">
           <p className="mb-1.5 px-0.5 text-sm font-semibold text-brand">Edit &amp; sign</p>
