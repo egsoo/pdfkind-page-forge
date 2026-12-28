@@ -2332,7 +2332,7 @@ function ImportedFooter() {
                 </button>
               <div
                 id="footer-language-menu"
-                className={`absolute bottom-full end-0 z-50 mb-2 w-[min(23rem,calc(100vw-2rem))] rounded-2xl border border-line bg-white p-2 shadow-xl max-sm:fixed max-sm:inset-x-4 max-sm:bottom-4 max-sm:end-auto max-sm:top-auto max-sm:mb-0 max-sm:w-auto ${footerLanguageOpen ? "block" : "hidden"}`}
+                className={`absolute bottom-full end-0 z-50 mb-2 w-[min(23rem,calc(100vw-2rem))] rounded-2xl border border-line bg-white p-2 shadow-xl max-sm:fixed max-sm:inset-x-4 max-sm:bottom-4 max-sm:top-auto max-sm:mb-0 max-sm:w-auto ${footerLanguageOpen ? "block" : "hidden"}`}
                 role="region"
                 aria-label="Footer language options"
               >
