@@ -1,9 +1,18 @@
-import type { CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/pages/index.css?raw";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Free PDF Tools Online: Edit, Convert, Merge, Sign | PDFkind" }] }),
+  head: () => ({
+    meta: [
+      { title: "Free PDF Tools Online: Edit, Convert, Merge, Sign | PDFkind" },
+      { name: "description", content: "Edit, sign, merge, split, compress, convert, rotate, unlock and protect PDFs in a few clicks. Free, with no signup or watermark." },
+      { property: "og:title", content: "Free PDF Tools Online: Edit, Convert, Merge, Sign | PDFkind" },
+      { property: "og:description", content: "Edit, sign, merge, split, compress, convert, rotate, unlock and protect PDFs in a few clicks. Free, with no signup or watermark." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   staticData: { importedDocument: { html: { "className": "ui_69be0a8a-module__oEeVjG__variable uiitalic_72f20f36-module__SAVABa__variable heading_500d0636-module__c7SBSW__variable \x68-full \x61ntialiased", "dir": "ltr", "lang": "en" }, body: { "className": "\x66lex \x6din-h-full \x66lex-col \x66ont-sans", "data-site-import-popup-incomplete": "document-menu-limit" } } },
   component: Index,
 });
@@ -42,7 +51,82 @@ function Index() {
 }
 
 function ImportedHeader() {
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const [activeToolCategory, setActiveToolCategory] = useState("Edit & sign");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [languageOpen, setLanguageOpen] = useState(false);
+  const toolsButtonRef = useRef<HTMLButtonElement | null>(null);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const languageButtonRef = useRef<HTMLButtonElement | null>(null);
+  const mobileEditSignLinks = [
+    { label: "Edit PDF", href: "/edit-pdf" },
+    { label: "Delete text from PDF", href: "/delete-text-from-pdf" },
+    { label: "Replace text in PDF", href: "/replace-text-in-pdf" },
+    { label: "Change font in PDF", href: "/change-font-in-pdf" },
+    { label: "PDF Viewer", href: "/pdf-viewer" },
+    { label: "Read PDF Aloud", href: "/read-pdf-aloud" },
+    { label: "Sign PDF", href: "/sign-pdf" },
+    { label: "Signature Generator", href: "/signature-generator" },
+    { label: "Remove Signature Background", href: "/remove-signature-background" },
+    { label: "Fill PDF form", href: "/fill-pdf-form" },
+    { label: "Create fillable PDF", href: "/create-fillable-pdf" },
+    { label: "Add text to PDF", href: "/add-text-to-pdf" },
+    { label: "Add image to PDF", href: "/add-image-to-pdf" },
+    { label: "Highlight PDF", href: "/highlight-pdf" },
+    { label: "Redact PDF", href: "/redact-pdf" },
+    { label: "Whiteout PDF", href: "/whiteout-pdf" },
+    { label: "Add watermark", href: "/add-watermark" },
+    { label: "Remove watermark", href: "/remove-watermark-pdf" },
+    { label: "Remove annotations", href: "/remove-annotations-pdf" },
+    { label: "Add page numbers", href: "/add-page-numbers" },
+    { label: "Create PDF", href: "/create-pdf" },
+    { label: "Stamp PDF", href: "/add-stamp-to-pdf" },
+    { label: "Stamp & Seal Maker", href: "/stamp-maker" },
+    { label: "Comment on PDF", href: "/comment-on-pdf" },
+    { label: "Strikethrough & underline", href: "/strikethrough-pdf" },
+    { label: "Add link to PDF", href: "/add-link-to-pdf" },
+    { label: "Header & footer", href: "/add-header-footer-pdf" },
+  ];
+  const languageOptions = [
+    { label: "English", name: "", href: "/" },
+    { label: "Français", name: "French", href: "/fr" },
+    { label: "Español", name: "Spanish", href: "/es" },
+    { label: "Português", name: "Brazilian Portuguese", href: "/pt" },
+    { label: "Deutsch", name: "German", href: "/de" },
+    { label: "Italiano", name: "Italian", href: "/it" },
+    { label: "日本語", name: "Japanese", href: "/ja" },
+    { label: "العربية", name: "Arabic", href: "/ar" },
+    { label: "Bahasa Indonesia", name: "Indonesian", href: "/id" },
+    { label: "Türkçe", name: "Turkish", href: "/tr" },
+    { label: "Nederlands", name: "Dutch", href: "/nl" },
+    { label: "Tiếng Việt", name: "Vietnamese", href: "/vi" },
+    { label: "한국어", name: "Korean", href: "/ko" },
+    { label: "Polski", name: "Polish", href: "/pl" },
+    { label: "עברית", name: "Hebrew", href: "/he" },
+    { label: "Svenska", name: "Swedish", href: "/sv" },
+  ];
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (toolsOpen) toolsButtonRef.current?.focus();
+      else if (mobileMenuOpen) mobileMenuButtonRef.current?.focus();
+      else if (languageOpen) languageButtonRef.current?.focus();
+      setToolsOpen(false);
+      setMobileMenuOpen(false);
+      setLanguageOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [toolsOpen, mobileMenuOpen, languageOpen]);
+
+  const categoryButtonClass = (category: string) =>
+    `flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-start text-sm font-semibold ${
+      activeToolCategory === category ? "bg-white text-ink shadow-sm" : "text-ink/70 hover:text-ink"
+    }`;
+
   return (
+
     <header className={"sticky top-0 z-40 \x62order-b \x62order-line \x62g-white/\x390 \x62ackdrop-blur"}>
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 xl:gap-5">
         <a aria-label="Home" href="/">
@@ -64,19 +148,23 @@ function ImportedHeader() {
         </a>
         <nav className={"hidden items-center gap-0.5 \x6cg:\x66lex"} aria-label="Tools">
           <div className="relative">
-            <button className={"flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-[15px] font-medium hover:bg-canvas hover:text-ink \x74ext-ink/\x375"} type="button" aria-expanded="false" aria-haspopup="true">Tools{" "}<svg className="transition-transform" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
-            <div className={"absolute \x73tart-0 top-full z-50 pt-2 hidden"}>
+            <button className={"flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-[15px] font-medium hover:bg-canvas hover:text-ink \x74ext-ink/\x375"} type="button" ref={toolsButtonRef} onClick={() => {
+              setToolsOpen((open) => !open);
+              setMobileMenuOpen(false);
+              setLanguageOpen(false);
+            }} aria-expanded={toolsOpen} aria-haspopup="true" aria-controls="tools-menu">Tools{" "}<svg className="transition-transform" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+            <div id="tools-menu" className={`absolute start-0 top-full z-50 pt-2 ${toolsOpen ? "block" : "hidden"}`} role="region" aria-label="Tool categories">
               <div className={"flex w-[46rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl \x62order \x62order-line bg-white \x73hadow-xl \x73hadow-ink/\x35"}>
                 <div className={"flex w-52 shrink-0 flex-col gap-0.5 \x62order-e \x62order-line \x62g-canvas/\x360 p-2"}>
-                  <button className={"flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-start text-sm font-semibold bg-white text-ink \x73hadow-sm"} type="button" aria-pressed="true">Edit &amp; sign<span className="text-xs font-medium text-muted">27</span></button>
-                  <button className={"flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-start text-sm font-semibold \x74ext-ink/\x370 hover:text-ink"} type="button" aria-pressed="false">Organize<span className="text-xs font-medium text-muted">18</span></button>
-                  <button className={"flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-start text-sm font-semibold \x74ext-ink/\x370 hover:text-ink"} type="button" aria-pressed="false">Optimize<span className="text-xs font-medium text-muted">9</span></button>
-                  <button className={"flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-start text-sm font-semibold \x74ext-ink/\x370 hover:text-ink"} type="button" aria-pressed="false">Convert<span className="text-xs font-medium text-muted">56</span></button>
-                  <button className={"flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-start text-sm font-semibold \x74ext-ink/\x370 hover:text-ink"} type="button" aria-pressed="false">Security<span className="text-xs font-medium text-muted">3</span></button>
-                  <button className={"flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-start text-sm font-semibold \x74ext-ink/\x370 hover:text-ink"} type="button" aria-pressed="false">Image tools<span className="text-xs font-medium text-muted">7</span></button>
+                  <button className={categoryButtonClass("Edit & sign")} type="button" onClick={() => setActiveToolCategory("Edit & sign")} aria-pressed={activeToolCategory === "Edit & sign"}>Edit &amp; sign<span className="text-xs font-medium text-muted">27</span></button>
+                  <button className={categoryButtonClass("Organize")} type="button" onClick={() => setActiveToolCategory("Organize")} aria-pressed={activeToolCategory === "Organize"}>Organize<span className="text-xs font-medium text-muted">18</span></button>
+                  <button className={categoryButtonClass("Optimize")} type="button" onClick={() => setActiveToolCategory("Optimize")} aria-pressed={activeToolCategory === "Optimize"}>Optimize<span className="text-xs font-medium text-muted">9</span></button>
+                  <button className={categoryButtonClass("Convert")} type="button" onClick={() => setActiveToolCategory("Convert")} aria-pressed={activeToolCategory === "Convert"}>Convert<span className="text-xs font-medium text-muted">56</span></button>
+                  <button className={categoryButtonClass("Security")} type="button" onClick={() => setActiveToolCategory("Security")} aria-pressed={activeToolCategory === "Security"}>Security<span className="text-xs font-medium text-muted">3</span></button>
+                  <button className={categoryButtonClass("Image tools")} type="button" onClick={() => setActiveToolCategory("Image tools")} aria-pressed={activeToolCategory === "Image tools"}>Image tools<span className="text-xs font-medium text-muted">7</span></button>
                   <a className="mt-auto flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-brand hover:text-brand-deep" href="/pdf-tools">See all 120 PDF tools{" "}<svg className={"lucide-arrow-right shrink-0 \x72tl:\x2dscale-x-100"} xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
                 </div>
-                <div className={"grid max-h-[min(30rem,calc(100dvh-6rem))] flex-1 grid-cols-2 content-start gap-x-1 overflow-y-auto \x6fverscroll-contain p-2"}>
+                <div className={"grid max-h-[min(30rem,calc(100dvh-6rem))] flex-1 grid-cols-2 content-start gap-x-1 overflow-y-auto \x6fverscroll-contain p-2"} hidden={activeToolCategory !== "Edit & sign"}>
                   <a className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium hover:bg-canvas" href="/edit-pdf">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md" style={{ background: "rgb(253, 237, 239)", color: "rgb(168, 23, 43)" }}>
                       <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -372,7 +460,7 @@ function ImportedHeader() {
                     <span className="truncate">Header &amp; footer</span>
                   </a>
                 </div>
-                <div className={"grid max-h-[min(30rem,calc(100dvh-6rem))] flex-1 grid-cols-2 content-start gap-x-1 overflow-y-auto \x6fverscroll-contain p-2"} hidden>
+                <div className={"grid max-h-[min(30rem,calc(100dvh-6rem))] flex-1 grid-cols-2 content-start gap-x-1 overflow-y-auto \x6fverscroll-contain p-2"} hidden={activeToolCategory !== "Organize"}>
                   <a className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium hover:bg-canvas" href="/merge-pdf">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md" style={{ background: "rgb(255, 243, 219)", color: "rgb(146, 64, 14)" }}>
                       <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -568,7 +656,7 @@ function ImportedHeader() {
                     <span className="truncate">Add margins</span>
                   </a>
                 </div>
-                <div className={"grid max-h-[min(30rem,calc(100dvh-6rem))] flex-1 grid-cols-2 content-start gap-x-1 overflow-y-auto \x6fverscroll-contain p-2"} hidden>
+                <div className={"grid max-h-[min(30rem,calc(100dvh-6rem))] flex-1 grid-cols-2 content-start gap-x-1 overflow-y-auto \x6fverscroll-contain p-2"} hidden={activeToolCategory !== "Optimize"}>
                   <a className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium hover:bg-canvas" href="/compress-pdf">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md" style={{ background: "#DFF4F8", color: "#0B5C72" }}>
                       <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -660,7 +748,7 @@ function ImportedHeader() {
                     <span className="truncate">Compare PDFs</span>
                   </a>
                 </div>
-                <div className={"grid max-h-[min(30rem,calc(100dvh-6rem))] flex-1 grid-cols-2 content-start gap-x-1 overflow-y-auto \x6fverscroll-contain p-2"} hidden>
+                <div className={"grid max-h-[min(30rem,calc(100dvh-6rem))] flex-1 grid-cols-2 content-start gap-x-1 overflow-y-auto \x6fverscroll-contain p-2"} hidden={activeToolCategory !== "Convert"}>
                   <a className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium hover:bg-canvas" href="/word-to-pdf">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md" style={{ background: "#E2F6EA", color: "#0B6B3B" }}>
                       <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1276,7 +1364,7 @@ function ImportedHeader() {
                     <span className="truncate">DjVu to PDF</span>
                   </a>
                 </div>
-                <div className={"grid max-h-[min(30rem,calc(100dvh-6rem))] flex-1 grid-cols-2 content-start gap-x-1 overflow-y-auto \x6fverscroll-contain p-2"} hidden>
+                <div className={"grid max-h-[min(30rem,calc(100dvh-6rem))] flex-1 grid-cols-2 content-start gap-x-1 overflow-y-auto \x6fverscroll-contain p-2"} hidden={activeToolCategory !== "Security"}>
                   <a className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium hover:bg-canvas" href="/protect-pdf">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md" style={{ background: "#EFE9FF", color: "#5530C2" }}>
                       <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1314,7 +1402,7 @@ function ImportedHeader() {
                     <span className="truncate">Remove metadata</span>
                   </a>
                 </div>
-                <div className={"grid max-h-[min(30rem,calc(100dvh-6rem))] flex-1 grid-cols-2 content-start gap-x-1 overflow-y-auto \x6fverscroll-contain p-2"} hidden>
+                <div className={"grid max-h-[min(30rem,calc(100dvh-6rem))] flex-1 grid-cols-2 content-start gap-x-1 overflow-y-auto \x6fverscroll-contain p-2"} hidden={activeToolCategory !== "Image tools"}>
                   <a className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium hover:bg-canvas" href="/compress-image">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md" style={{ background: "#FCE8F8", color: "#8E127C" }}>
                       <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1433,7 +1521,11 @@ function ImportedHeader() {
             </svg>
           </button>
           <div className="relative">
-            <button className="flex items-center gap-1.5 rounded-xl transition p-2 text-muted hover:bg-canvas hover:text-ink" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Language">
+            <button className="flex items-center gap-1.5 rounded-xl transition p-2 text-muted hover:bg-canvas hover:text-ink" type="button" ref={languageButtonRef} onClick={() => {
+                setLanguageOpen((open) => !open);
+                setToolsOpen(false);
+                setMobileMenuOpen(false);
+              }} aria-expanded={languageOpen} aria-haspopup="true" aria-controls="language-menu" aria-label="Language">
               <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" />
                 <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
@@ -1441,6 +1533,34 @@ function ImportedHeader() {
               </svg>
               <span className={"hidden text-xs font-semibold uppercase \x6din-[\x3360px]:\x69nline"}>en</span>
             </button>
+            <div
+              id="language-menu"
+              className={`absolute end-0 top-full z-50 mt-2 w-[min(23rem,calc(100vw-2rem))] rounded-2xl border border-line bg-white p-2 shadow-xl ${languageOpen ? "block" : "hidden"}`}
+              aria-label="Language options"
+            >
+              <p className="px-2 py-1 text-xs font-semibold text-muted">Language</p>
+              <ul className="grid grid-cols-2 gap-1">
+                {languageOptions.map((language) => (
+                  <li key={language.href}>
+                    <a
+                      href={language.href}
+                      aria-current={language.href === "/" ? "page" : undefined}
+                      className={`flex min-h-11 flex-col justify-center rounded-xl px-2.5 py-1.5 text-sm transition hover:bg-canvas ${language.href === "/" ? "bg-brand-tint font-semibold text-brand" : "text-ink"}`}
+                    >
+                      <span className="flex items-center justify-between gap-2">
+                        {language.label}
+                        {language.href === "/" ? (
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                            <path d="m5 12 4 4L19 6" />
+                          </svg>
+                        ) : null}
+                      </span>
+                      {language.name ? <span className="text-xs text-muted">{language.name}</span> : null}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
           <a className={"flex items-center gap-1.5 whitespace-nowrap rounded-lg p-2 text-[15px] font-medium \x74ext-ink/\x375 hover:bg-canvas hover:text-ink xl:px-2.5"} aria-label="Sign in" href="/account">
             <svg className={"\x78l:\x68idden"} xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1452,18 +1572,60 @@ function ImportedHeader() {
           </a>
         </div>
         <a className={"hidden whitespace-nowrap rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white \x73hadow-sm \x73hadow-brand/\x325 hover:bg-brand-deep \x73m:\x62lock"} href="/edit-pdf">Edit a PDF</a>
-        <button className={"rounded-lg p-2 hover:bg-canvas \x6cg:\x68idden"} type="button" aria-expanded="false" aria-label="Menu">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M4 5h16" />
-            <path d="M4 12h16" />
-            <path d="M4 19h16" />
-          </svg>
+        <button
+          ref={mobileMenuButtonRef}
+          className="rounded-lg p-2 hover:bg-canvas lg:hidden"
+          type="button"
+          onClick={() => {
+            setMobileMenuOpen((open) => !open);
+            setToolsOpen(false);
+            setLanguageOpen(false);
+          }}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-tools-menu"
+          aria-label={mobileMenuOpen ? "Close menu" : "Menu"}
+        >
+          {mobileMenuOpen ? (
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          ) : (
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 5h16" />
+              <path d="M4 12h16" />
+              <path d="M4 19h16" />
+            </svg>
+          )}
         </button>
+      </div>
+
+      <div
+        id="mobile-tools-menu"
+        className={`${mobileMenuOpen ? "block" : "hidden"} border-t border-line bg-white lg:hidden`}
+      >
+        <nav aria-label="Mobile tools" className="mx-auto max-w-7xl px-4 py-2">
+          <p className="mb-1.5 px-0.5 text-sm font-semibold text-brand">Edit &amp; sign</p>
+          <ul className="grid grid-cols-2 gap-x-2 gap-y-0.5">
+            {mobileEditSignLinks.map((tool) => (
+              <li key={tool.href}>
+                <a href={tool.href} className="flex min-h-9 items-center gap-2 rounded-lg px-1.5 py-1 text-sm hover:bg-canvas">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-tint text-brand" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M7 3h7l5 5v13H5V3h9v5h5" />
+                      <path d="M8 13h8M8 17h6" />
+                    </svg>
+                  </span>
+                  <span className="min-w-0">{tool.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </header>
   );
 }
-
 function ImportedSectionFreePDFToolsOnline() {
   return (
     <section className={"relative hero-bg \x62order-b \x62order-line/\x360"}>
