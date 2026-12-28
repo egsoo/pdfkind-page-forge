@@ -1667,24 +1667,24 @@ function ImportedHeader() {
               className={`absolute end-0 top-full z-50 mt-2 w-[min(23rem,calc(100vw-2rem))] rounded-2xl border border-line bg-white p-2 shadow-xl max-sm:fixed max-sm:left-4 max-sm:right-4 max-sm:top-16 max-sm:mt-1 max-sm:w-auto ${languageOpen ? "block" : "hidden"}`}
               aria-label="Language options"
             >
-              <p className="px-2 py-1 text-xs font-semibold text-muted">Language</p>
+              <p className="px-2.5 pb-1.5 pt-1 text-[13px] font-semibold text-muted">Language</p>
               <ul className="grid grid-cols-2 gap-1">
                 {importedLanguageOptions.map((language) => (
                   <li key={language.href}>
                     <a
                       href={language.href}
                       aria-current={language.current ? "page" : undefined}
-                      className={`flex min-h-13 flex-col justify-center rounded-xl px-2.5 py-2 text-sm transition hover:bg-canvas ${language.current ? "bg-brand-tint font-semibold text-brand" : "text-ink"}`}
+                      className={`flex items-center gap-2 rounded-xl px-2.5 py-2 transition hover:bg-canvas ${language.current ? "bg-brand-tint" : ""}`}
                     >
-                      <span className="flex items-center justify-between gap-2">
-                        {language.label}
-                        {language.current ? (
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                      <span className="min-w-0 flex-1">
+                        <span className={`block truncate text-[15px] leading-tight ${language.current ? "font-semibold text-brand-deep" : "font-medium text-ink"}`}>{language.label}</span>
+                        {language.name ? <span className="mt-0.5 block truncate text-[12px] text-muted">{language.name}</span> : null}
+                      </span>
+                      {language.current ? (
+                        <svg className="shrink-0 text-brand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                             <path d="m5 12 4 4L19 6" />
                           </svg>
-                        ) : null}
-                      </span>
-                      {language.name ? <span className="text-xs text-muted">{language.name}</span> : null}
+                      ) : null}
                     </a>
                   </li>
                 ))}
@@ -2272,24 +2272,24 @@ function ImportedFooter() {
                 role="region"
                 aria-label="Footer language options"
               >
-                <p className="px-2 py-1 text-xs font-semibold text-muted">Language</p>
+                <p className="px-2.5 pb-1.5 pt-1 text-[13px] font-semibold text-muted">Language</p>
                 <ul className="grid grid-cols-2 gap-1">
                   {importedLanguageOptions.map((language) => (
                     <li key={language.href}>
                       <a
                         href={language.href}
                         aria-current={language.current ? "page" : undefined}
-                        className={`flex min-h-13 flex-col justify-center rounded-xl px-2.5 py-2 text-sm transition hover:bg-canvas ${language.current ? "bg-brand-tint font-semibold text-brand" : "text-ink"}`}
+                        className={`flex items-center gap-2 rounded-xl px-2.5 py-2 transition hover:bg-canvas ${language.current ? "bg-brand-tint" : ""}`}
                       >
-                        <span className="flex items-center justify-between gap-2">
-                          {language.label}
-                          {language.current ? (
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                        <span className="min-w-0 flex-1">
+                        <span className={`block truncate text-[15px] leading-tight ${language.current ? "font-semibold text-brand-deep" : "font-medium text-ink"}`}>{language.label}</span>
+                        {language.name ? <span className="mt-0.5 block truncate text-[12px] text-muted">{language.name}</span> : null}
+                      </span>
+                      {language.current ? (
+                        <svg className="shrink-0 text-brand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                               <path d="m5 12 4 4L19 6" />
                             </svg>
-                          ) : null}
-                        </span>
-                        {language.name ? <span className="text-xs text-muted">{language.name}</span> : null}
+                      ) : null}
                       </a>
                     </li>
                   ))}
