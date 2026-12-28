@@ -10,33 +10,89 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DeleteTextFromPdfRouteImport } from './routes/delete-text-from-pdf'
+import { Route as EditPdfRouteImport } from './routes/edit-pdf'
+import { Route as PdfToolsRouteImport } from './routes/pdf-tools'
+import { Route as ReplaceTextInPdfRouteImport } from './routes/replace-text-in-pdf'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DeleteTextFromPdfRoute = DeleteTextFromPdfRouteImport.update({
+  id: '/delete-text-from-pdf',
+  path: '/delete-text-from-pdf',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditPdfRoute = EditPdfRouteImport.update({
+  id: '/edit-pdf',
+  path: '/edit-pdf',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PdfToolsRoute = PdfToolsRouteImport.update({
+  id: '/pdf-tools',
+  path: '/pdf-tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReplaceTextInPdfRoute = ReplaceTextInPdfRouteImport.update({
+  id: '/replace-text-in-pdf',
+  path: '/replace-text-in-pdf',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/delete-text-from-pdf': typeof DeleteTextFromPdfRoute
+  '/edit-pdf': typeof EditPdfRoute
+  '/pdf-tools': typeof PdfToolsRoute
+  '/replace-text-in-pdf': typeof ReplaceTextInPdfRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/delete-text-from-pdf': typeof DeleteTextFromPdfRoute
+  '/edit-pdf': typeof EditPdfRoute
+  '/pdf-tools': typeof PdfToolsRoute
+  '/replace-text-in-pdf': typeof ReplaceTextInPdfRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/delete-text-from-pdf': typeof DeleteTextFromPdfRoute
+  '/edit-pdf': typeof EditPdfRoute
+  '/pdf-tools': typeof PdfToolsRoute
+  '/replace-text-in-pdf': typeof ReplaceTextInPdfRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/delete-text-from-pdf'
+    | '/edit-pdf'
+    | '/pdf-tools'
+    | '/replace-text-in-pdf'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/delete-text-from-pdf'
+    | '/edit-pdf'
+    | '/pdf-tools'
+    | '/replace-text-in-pdf'
+  id:
+    | '__root__'
+    | '/'
+    | '/delete-text-from-pdf'
+    | '/edit-pdf'
+    | '/pdf-tools'
+    | '/replace-text-in-pdf'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DeleteTextFromPdfRoute: typeof DeleteTextFromPdfRoute
+  EditPdfRoute: typeof EditPdfRoute
+  PdfToolsRoute: typeof PdfToolsRoute
+  ReplaceTextInPdfRoute: typeof ReplaceTextInPdfRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +104,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/delete-text-from-pdf': {
+      id: '/delete-text-from-pdf'
+      path: '/delete-text-from-pdf'
+      fullPath: '/delete-text-from-pdf'
+      preLoaderRoute: typeof DeleteTextFromPdfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/edit-pdf': {
+      id: '/edit-pdf'
+      path: '/edit-pdf'
+      fullPath: '/edit-pdf'
+      preLoaderRoute: typeof EditPdfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pdf-tools': {
+      id: '/pdf-tools'
+      path: '/pdf-tools'
+      fullPath: '/pdf-tools'
+      preLoaderRoute: typeof PdfToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/replace-text-in-pdf': {
+      id: '/replace-text-in-pdf'
+      path: '/replace-text-in-pdf'
+      fullPath: '/replace-text-in-pdf'
+      preLoaderRoute: typeof ReplaceTextInPdfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DeleteTextFromPdfRoute: DeleteTextFromPdfRoute,
+  EditPdfRoute: EditPdfRoute,
+  PdfToolsRoute: PdfToolsRoute,
+  ReplaceTextInPdfRoute: ReplaceTextInPdfRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
