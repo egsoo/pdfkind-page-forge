@@ -17,6 +17,25 @@ export const Route = createFileRoute("/replace-text-in-pdf")({
   component: Index,
 });
 
+const importedLanguageOptions = [
+    { label: "English", name: "", href: "/replace-text-in-pdf", current: true },
+    { label: "Français", name: "French", href: "/fr/remplacer-texte-pdf", current: false },
+    { label: "Español", name: "Spanish", href: "/es/reemplazar-texto-pdf", current: false },
+    { label: "Português", name: "Brazilian Portuguese", href: "/pt/substituir-texto-pdf", current: false },
+    { label: "Deutsch", name: "German", href: "/de/text-in-pdf-ersetzen", current: false },
+    { label: "Italiano", name: "Italian", href: "/it/sostituire-testo-pdf", current: false },
+    { label: "日本語", name: "Japanese", href: "/ja/replace-text-in-pdf", current: false },
+    { label: "العربية", name: "Arabic", href: "/ar/replace-text-in-pdf", current: false },
+    { label: "Bahasa Indonesia", name: "Indonesian", href: "/id/ganti-teks-pdf", current: false },
+    { label: "Türkçe", name: "Turkish", href: "/tr/pdf-yazi-degistirme", current: false },
+    { label: "Nederlands", name: "Dutch", href: "/nl/tekst-in-pdf-vervangen", current: false },
+    { label: "Tiếng Việt", name: "Vietnamese", href: "/vi/thay-the-chu-trong-pdf", current: false },
+    { label: "한국어", name: "Korean", href: "/ko/replace-text-in-pdf", current: false },
+    { label: "Polski", name: "Polish", href: "/pl/zamien-tekst-w-pdf", current: false },
+    { label: "עברית", name: "Hebrew", href: "/he/replace-text-in-pdf", current: false },
+    { label: "Svenska", name: "Swedish", href: "/sv/ersatt-text-pdf", current: false },
+  ];
+
 function Index() {
   return (
     <>
@@ -200,24 +219,7 @@ function ImportedHeader() {
     { label: "Add link to PDF", href: "/add-link-to-pdf" },
     { label: "Header & footer", href: "/add-header-footer-pdf" },
   ];
-  const languageOptions = [
-    { label: "English", name: "", href: "/replace-text-in-pdf", current: true },
-    { label: "Français", name: "French", href: "/fr/remplacer-texte-pdf", current: false },
-    { label: "Español", name: "Spanish", href: "/es/reemplazar-texto-pdf", current: false },
-    { label: "Português", name: "Brazilian Portuguese", href: "/pt/substituir-texto-pdf", current: false },
-    { label: "Deutsch", name: "German", href: "/de/text-in-pdf-ersetzen", current: false },
-    { label: "Italiano", name: "Italian", href: "/it/sostituire-testo-pdf", current: false },
-    { label: "日本語", name: "Japanese", href: "/ja/replace-text-in-pdf", current: false },
-    { label: "العربية", name: "Arabic", href: "/ar/replace-text-in-pdf", current: false },
-    { label: "Bahasa Indonesia", name: "Indonesian", href: "/id/ganti-teks-pdf", current: false },
-    { label: "Türkçe", name: "Turkish", href: "/tr/pdf-yazi-degistirme", current: false },
-    { label: "Nederlands", name: "Dutch", href: "/nl/tekst-in-pdf-vervangen", current: false },
-    { label: "Tiếng Việt", name: "Vietnamese", href: "/vi/thay-the-chu-trong-pdf", current: false },
-    { label: "한국어", name: "Korean", href: "/ko/replace-text-in-pdf", current: false },
-    { label: "Polski", name: "Polish", href: "/pl/zamien-tekst-w-pdf", current: false },
-    { label: "עברית", name: "Hebrew", href: "/he/replace-text-in-pdf", current: false },
-    { label: "Svenska", name: "Swedish", href: "/sv/ersatt-text-pdf", current: false },
-  ];
+
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -1653,12 +1655,12 @@ function ImportedHeader() {
             >
               <p className="px-2 py-1 text-xs font-semibold text-muted">Language</p>
               <ul className="grid grid-cols-2 gap-1">
-                {languageOptions.map((language) => (
+                {importedLanguageOptions.map((language) => (
                   <li key={language.href}>
                     <a
                       href={language.href}
                       aria-current={language.current ? "page" : undefined}
-                      className={`flex min-h-11 flex-col justify-center rounded-xl px-2.5 py-1.5 text-sm transition hover:bg-canvas ${language.current ? "bg-brand-tint font-semibold text-brand" : "text-ink"}`}
+                      className={`flex min-h-13 flex-col justify-center rounded-xl px-2.5 py-2 text-sm transition hover:bg-canvas ${language.current ? "bg-brand-tint font-semibold text-brand" : "text-ink"}`}
                     >
                       <span className="flex items-center justify-between gap-2">
                         {language.label}
@@ -1715,7 +1717,7 @@ function ImportedHeader() {
 
       <div
         id="mobile-tools-menu"
-        className={`${mobileMenuOpen ? "block" : "hidden"} absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-6rem)] overflow-y-auto border-y border-line bg-white lg:hidden`}
+        className={`${mobileMenuOpen ? "block" : "hidden"} max-h-[calc(100dvh-8rem)] overflow-y-auto border-y border-line bg-white lg:hidden`}
       >
         <nav aria-label="Mobile tools" className="mx-auto max-w-7xl px-4 py-2">
           <p className="mb-1.5 px-0.5 text-sm font-semibold text-brand">Edit &amp; sign</p>
@@ -1734,7 +1736,7 @@ function ImportedHeader() {
               </li>
             ))}
           </ul>
-          <a href="/pdf-tools" className="mt-1 inline-flex items-center gap-1.5 px-1.5 py-2 text-sm font-semibold text-brand hover:text-brand-deep">See all 120 PDF tools</a>
+          
         </nav>
       </div>
     </header>
@@ -1864,6 +1866,19 @@ function ImportedSectionYouMightAlsoNeed() {
 }
 
 function ImportedFooter() {
+  const [footerLanguageOpen, setFooterLanguageOpen] = useState(false);
+  const footerLanguageButtonRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || !footerLanguageOpen) return;
+      setFooterLanguageOpen(false);
+      footerLanguageButtonRef.current?.focus();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [footerLanguageOpen]);
+
   return (
     <footer className={"relative isolate mt-20 overflow-hidden \x62order-t \x62order-line/\x370 bg-white"} data-site-footer="true">
       <span className={"absolute \x2dstart-56 top-40 -z-10 h-[26rem] w-[18rem] rounded-full \x62g-[\x72adial-gradient(\x63losest-side,#\x66de4e8,#\x66deef1_70%,\x74ransparent)]"} aria-hidden="true" />
@@ -2223,7 +2238,7 @@ function ImportedFooter() {
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <div className="relative">
-                <button className={"flex items-center gap-1.5 rounded-xl transition \x62order \x62order-line bg-white px-3.5 py-2 text-[14px] font-medium \x74ext-ink/\x380 \x68over:\x62order-ink/\x320 hover:text-ink"} type="button" aria-expanded="false" aria-haspopup="true" aria-label="Language">
+                <button className={"flex items-center gap-1.5 rounded-xl transition \x62order \x62order-line bg-white px-3.5 py-2 text-[14px] font-medium \x74ext-ink/\x380 \x68over:\x62order-ink/\x320 hover:text-ink"} type="button" ref={footerLanguageButtonRef} onClick={() => setFooterLanguageOpen((open) => !open)} aria-expanded={footerLanguageOpen} aria-haspopup="true" aria-controls="footer-language-menu" aria-label="Language">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
@@ -2234,6 +2249,35 @@ function ImportedFooter() {
                     <path d="m6 9 6 6 6-6" />
                   </svg>
                 </button>
+              <div
+                id="footer-language-menu"
+                className={`absolute bottom-full end-0 z-50 mb-2 w-[min(23rem,calc(100vw-2rem))] rounded-2xl border border-line bg-white p-2 shadow-xl max-sm:fixed max-sm:inset-x-4 max-sm:bottom-4 max-sm:end-auto max-sm:top-auto max-sm:mb-0 max-sm:w-auto ${footerLanguageOpen ? "block" : "hidden"}`}
+                role="region"
+                aria-label="Footer language options"
+              >
+                <p className="px-2 py-1 text-xs font-semibold text-muted">Language</p>
+                <ul className="grid grid-cols-2 gap-1">
+                  {importedLanguageOptions.map((language) => (
+                    <li key={language.href}>
+                      <a
+                        href={language.href}
+                        aria-current={language.current ? "page" : undefined}
+                        className={`flex min-h-13 flex-col justify-center rounded-xl px-2.5 py-2 text-sm transition hover:bg-canvas ${language.current ? "bg-brand-tint font-semibold text-brand" : "text-ink"}`}
+                      >
+                        <span className="flex items-center justify-between gap-2">
+                          {language.label}
+                          {language.current ? (
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                              <path d="m5 12 4 4L19 6" />
+                            </svg>
+                          ) : null}
+                        </span>
+                        {language.name ? <span className="text-xs text-muted">{language.name}</span> : null}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
               </div>
             </div>
           </div>
