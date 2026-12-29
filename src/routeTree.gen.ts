@@ -14,7 +14,6 @@ import { Route as DeleteTextFromPdfRouteImport } from './routes/delete-text-from
 import { Route as EditPdfRouteImport } from './routes/edit-pdf'
 import { Route as PdfToolsRouteImport } from './routes/pdf-tools'
 import { Route as ReplaceTextInPdfRouteImport } from './routes/replace-text-in-pdf'
-import { Route as SearchRouteImport } from './routes/search'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -41,11 +40,6 @@ const ReplaceTextInPdfRoute = ReplaceTextInPdfRouteImport.update({
   path: '/replace-text-in-pdf',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SearchRoute = SearchRouteImport.update({
-  id: '/search',
-  path: '/search',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -53,7 +47,6 @@ export interface FileRoutesByFullPath {
   '/edit-pdf': typeof EditPdfRoute
   '/pdf-tools': typeof PdfToolsRoute
   '/replace-text-in-pdf': typeof ReplaceTextInPdfRoute
-  '/search': typeof SearchRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -61,7 +54,6 @@ export interface FileRoutesByTo {
   '/edit-pdf': typeof EditPdfRoute
   '/pdf-tools': typeof PdfToolsRoute
   '/replace-text-in-pdf': typeof ReplaceTextInPdfRoute
-  '/search': typeof SearchRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -70,7 +62,6 @@ export interface FileRoutesById {
   '/edit-pdf': typeof EditPdfRoute
   '/pdf-tools': typeof PdfToolsRoute
   '/replace-text-in-pdf': typeof ReplaceTextInPdfRoute
-  '/search': typeof SearchRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -80,7 +71,6 @@ export interface FileRouteTypes {
     | '/edit-pdf'
     | '/pdf-tools'
     | '/replace-text-in-pdf'
-    | '/search'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -88,7 +78,6 @@ export interface FileRouteTypes {
     | '/edit-pdf'
     | '/pdf-tools'
     | '/replace-text-in-pdf'
-    | '/search'
   id:
     | '__root__'
     | '/'
@@ -96,7 +85,6 @@ export interface FileRouteTypes {
     | '/edit-pdf'
     | '/pdf-tools'
     | '/replace-text-in-pdf'
-    | '/search'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -105,7 +93,6 @@ export interface RootRouteChildren {
   EditPdfRoute: typeof EditPdfRoute
   PdfToolsRoute: typeof PdfToolsRoute
   ReplaceTextInPdfRoute: typeof ReplaceTextInPdfRoute
-  SearchRoute: typeof SearchRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -145,13 +132,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReplaceTextInPdfRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/search': {
-      id: '/search'
-      path: '/search'
-      fullPath: '/search'
-      preLoaderRoute: typeof SearchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -161,7 +141,6 @@ const rootRouteChildren: RootRouteChildren = {
   EditPdfRoute: EditPdfRoute,
   PdfToolsRoute: PdfToolsRoute,
   ReplaceTextInPdfRoute: ReplaceTextInPdfRoute,
-  SearchRoute: SearchRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

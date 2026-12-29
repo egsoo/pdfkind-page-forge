@@ -115,11 +115,6 @@ function ImportedHeader() {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        window.location.assign("/search");
-        return;
-      }
       if (event.key !== "Escape") return;
       if (toolsOpen) toolsButtonRef.current?.focus();
       else if (mobileMenuOpen) mobileMenuButtonRef.current?.focus();
@@ -1513,20 +1508,20 @@ function ImportedHeader() {
           <a className={"whitespace-nowrap rounded-lg px-3 py-2 text-[15px] font-medium \x74ext-ink/\x375 hover:bg-canvas hover:text-ink"} href="/guides">Guides</a>
         </nav>
         <div className="ms-auto flex items-center gap-1">
-          <a href="/search" className={"hidden h-9 w-44 items-center whitespace-nowrap 2xl:w-56 gap-2 rounded-xl \x62order \x62order-line bg-canvas px-3 text-sm text-muted transition \x68over:\x62order-ink/\x320 hover:text-ink \x78l:\x66lex"} aria-label="Search tools">
+          <button className={"hidden h-9 w-44 items-center whitespace-nowrap 2xl:w-56 gap-2 rounded-xl \x62order \x62order-line bg-canvas px-3 text-sm text-muted transition \x68over:\x62order-ink/\x320 hover:text-ink \x78l:\x66lex"} type="button" aria-label="Search tools">
             <svg className="shrink-0" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m21 21-4.34-4.34" />
               <circle cx="11" cy="11" r="8" />
             </svg>
             <span className="truncate">Search tools…</span>
             <kbd className={"ms-auto rounded-md \x62order \x62order-line bg-white px-1.5 text-[11px] font-medium"}>⌘K</kbd>
-          </a>
-          <a href="/search" className={"rounded-lg p-2 text-muted hover:bg-canvas hover:text-ink \x78l:\x68idden"} aria-label="Search tools">
+          </button>
+          <button className={"rounded-lg p-2 text-muted hover:bg-canvas hover:text-ink \x78l:\x68idden"} type="button" aria-label="Search tools">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m21 21-4.34-4.34" />
               <circle cx="11" cy="11" r="8" />
             </svg>
-          </a>
+          </button>
           <button className={"relative inline-flex items-center gap-2 rounded-lg p-2 \x74ext-ink/\x375 hover:bg-canvas hover:text-ink"} type="button" aria-label="My files" title="My files">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />
