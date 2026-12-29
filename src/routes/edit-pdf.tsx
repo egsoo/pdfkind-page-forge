@@ -37,6 +37,27 @@ const importedLanguageOptions = [
   ];
 
 function Index() {
+  const [selectedPdf, setSelectedPdf] = useState<File | null>(null);
+  const [pdfPreviewUrl, setPdfPreviewUrl] = useState<string | null>(null);
+  const [downloadName, setDownloadName] = useState("");
+  const [fileError, setFileError] = useState("");
+
+  useEffect(() => {
+    if (!selectedPdf) {
+      setPdfPreviewUrl(null);
+      return;
+    }
+
+    const objectUrl = URL.createObjectURL(selectedPdf);
+    setPdfPreviewUrl(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [selectedPdf]);
+
+  const requestedDownloadName = downloadName.trim() || selectedPdf?.name || "document.pdf";
+  const normalizedDownloadName = requestedDownloadName.toLowerCase().endsWith(".pdf")
+    ? requestedDownloadName
+    : `${requestedDownloadName}.pdf`;
+
   return (
     <>
       <style>{capturedCSS}</style>
@@ -97,10 +118,64 @@ function Index() {
                           <path d="m15 15-3-3-3 3" />
                         </svg>
                       </span>
-                      <span className="text-lg font-semibold">Drop a PDF here to start editing</span>
+                      <span className="text-lg font-semibold">{selectedPdf ? "Choose a different PDF" : "Drop a PDF here to start editing"}</span>
                       <span className="mt-1 text-sm text-muted">or <span className={"font-semibold text-brand \x67roup-hover:\x75nderline"}>choose a file</span> from your device</span>
-                      <input className={"\x73r-only"} accept="application/pdf" type="file" />
+                      <input
+                        className={"\x73r-only"}
+                        accept="application/pdf,.pdf"
+                        type="file"
+                        aria-label="Choose a PDF file"
+                        onChange={(event) => {
+                          const file = event.currentTarget.files?.[0];
+                          if (!file) return;
+                          if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+                            setFileError("Choose a PDF file to continue.");
+                            setSelectedPdf(null);
+                            setDownloadName("");
+                            return;
+                          }
+                          setFileError("");
+                          setSelectedPdf(file);
+                          setDownloadName(file.name);
+                        }}
+                      />
                     </label>
+                    {fileError ? <p className="mt-3 text-sm font-medium text-red-700" role="alert">{fileError}</p> : null}
+                    {selectedPdf && pdfPreviewUrl ? (
+                      <section className="mt-5 overflow-hidden rounded-2xl border border-line bg-white shadow-sm" aria-labelledby="file-ready-title">
+                        <div className="p-4 sm:p-5">
+                          <div className="flex items-start gap-3">
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700" aria-hidden="true">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4L19 6" /></svg>
+                            </span>
+                            <div className="min-w-0">
+                              <h2 className="text-lg font-bold" id="file-ready-title">Your file is ready</h2>
+                              <p className="mt-1 text-sm text-muted">{Math.max(1, Math.round(selectedPdf.size / 1024))} KB PDF file. Rename it if you like, then download.</p>
+                            </div>
+                          </div>
+                          <label className="mt-4 block text-sm font-semibold" htmlFor="pdf-download-name">File name</label>
+                          <input
+                            className="mt-1 h-11 w-full rounded-xl border border-line bg-white px-3 text-sm outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
+                            id="pdf-download-name"
+                            type="text"
+                            value={downloadName}
+                            onChange={(event) => setDownloadName(event.currentTarget.value)}
+                          />
+                          <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                            <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-deep" href={pdfPreviewUrl} download={normalizedDownloadName}>
+                              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+                              Download PDF
+                            </a>
+                            <button className="min-h-11 rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-canvas" type="button" onClick={() => { setSelectedPdf(null); setDownloadName(""); setFileError(""); }}>
+                              Choose another PDF
+                            </button>
+                          </div>
+                        </div>
+                        <div className="h-[min(70vh,48rem)] min-h-[25rem] bg-[#f0f0f0]">
+                          <iframe className="h-full min-h-[25rem] w-full" src={pdfPreviewUrl} title={`Preview of ${selectedPdf.name}`} />
+                        </div>
+                      </section>
+                    ) : null}
                     <p className="mt-2.5 text-sm leading-relaxed text-muted"><svg className={"me-1.5 inline-block \x61lign-[\x2d2px] text-amber-500"} xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /><path d="M5 21h14" /></svg>Free plan: add text and highlights to 1 document a day (1 left today). The other editor tools need Pro. <a className={"whitespace-nowrap font-semibold text-ink underline \x75nderline-offset-4 hover:text-brand"} href="/pricing" target="_blank">See Pro</a></p>
                     <div className={"mt-3 rounded-2xl \x62order p-4 transition \x62order-line bg-white"}>
                       <label className="flex cursor-pointer items-start gap-3">
